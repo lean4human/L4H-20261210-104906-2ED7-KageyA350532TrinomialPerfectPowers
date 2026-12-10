@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the column is 3 in degree 2 and lies exactly at the upper limit. At n=0 the source column is outside the admissible range.",
+      "clause": "admissible-indices",
+      "conclusion": "The specialization T(2*n,3) in the source is defined for every n in the Lean target domain.",
+      "definitions": "For this conjecture the degree d is 2*n and the column k is 3 in the two-argument counting function.",
+      "dependencies": "The range check uses the source degree and column conventions and basic arithmetic on natural numbers.",
+      "hypotheses": "The target imposes 1 ≤ n. This gives d ≥ 2 and 1 ≤ 3 ≤ d+1, so the source column restriction is automatic.",
+      "nonvacuity": "The natural number 1 meets the premise, and all larger n yield valid pairs of row and column indices.",
+      "quantifiers": "The source definition permits any nonnegative degree d and each integer k from 1 through d+1. The requested specialization takes every natural n at least one.",
+      "scope_and_credit": "This is the index convention in the OEIS NAME and its application to Kagey’s third conjecture in COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial has empty support and is excluded explicitly. The convention is also compatible with the nonzero constant in degree zero.",
+      "clause": "degree-support-and-field",
+      "conclusion": "The equality tests in the subtype impose exact degree and exact support size, as required in the source definition.",
+      "definitions": "Polynomial (ZMod 2) models the univariate polynomial ring over the two-element field, and support.card counts exactly the nonzero coefficients.",
+      "dependencies": "The target uses Mathlib’s univariate polynomials, ZMod, natural degree and finite support to express the source data.",
+      "hypotheses": "The subtype requires p ≠ 0, p.natDegree equal to the degree parameter and p.support.card equal to the column parameter. The power condition is conjoined.",
+      "nonvacuity": "The archived row of degree 4 contains a valid three-term count of 1, showing that the specified conditions allow eligible objects.",
+      "quantifiers": "Each candidate p is a polynomial over ZMod 2. The two count parameters fix its degree and support size for the current row and column.",
+      "scope_and_credit": "This row checks the population of polynomials in the OEIS NAME. The third conjecture uses only even positive degree and exactly three terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is excluded by the strict bound. In the positive-degree specialization a zero or constant base cannot produce a polynomial of degree 2*n.",
+      "clause": "proper-power",
+      "conclusion": "A polynomial qualifies exactly when it satisfies the other subtype conditions and has a proper-power representation.",
+      "definitions": "The base f ranges in the same univariate polynomial ring over the two-element field as p, with exponentiation in that ring.",
+      "dependencies": "The formalization uses ordinary polynomial power and the natural order. It allows any exponent above one and places no parity condition on the witness.",
+      "hypotheses": "The inequalities m>1 and 1<m match, and every integer m>1 is a natural exponent. The equality in the predicate is p = f ^ m.",
+      "nonvacuity": "The OEIS example gives a degree-six polynomial with two proper-power representations, explicitly illustrating how the existential predicate is witnessed.",
+      "quantifiers": "The subtype predicate asks for some base polynomial f and some natural exponent m for each counted polynomial p.",
+      "scope_and_credit": "The proper-power condition belongs to the OEIS NAME and is used as given in Kagey’s third conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS example lists two polynomials in T(6,4), and one of the two is displayed with both a cubic and a square representation.",
+      "clause": "distinct-count",
+      "conclusion": "The count gives one unit per eligible polynomial, including a polynomial that admits multiple choices of exponent or base.",
+      "definitions": "Nat.card is applied to the subtype of eligible polynomials, so the counted elements are polynomials satisfying the predicate.",
+      "dependencies": "Nat.card counts the finite subtype of polynomials, with proof-irrelevant membership and the witnesses held under an existential proposition.",
+      "hypotheses": "An eligible polynomial has the fixed degree, the fixed support size and at least one power representation under the stated exponent bound.",
+      "nonvacuity": "There are finitely many candidate polynomials at any fixed degree d because each of the d+1 coefficient slots is binary.",
+      "quantifiers": "The outer count ranges over p as its elements. The choices of f and m are existential witnesses in a proposition about p.",
+      "scope_and_credit": "Distinctness reflects the counted objects in the OEIS NAME and is directly corroborated by the OEIS degree-six, four-term example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the source example has T(2,3)=0 and the right side is zero. The quantifier starts at one, in agreement with the source.",
+      "clause": "universal-trinomial-equality",
+      "conclusion": "The equality has the same direction and arithmetic in both texts. The numerator n(n−1) is nonnegative and even, so natural subtraction and division yield the intended exact value.",
+      "definitions": "The counted set is the OEIS proper-power subtype specialized at degree 2*n and support size 3.",
+      "dependencies": "The proposition uses the preceding count and elementary natural arithmetic. The fixed TrureTuring result is a proof for the same statement.",
+      "hypotheses": "The only variable premise of the equality is 1 ≤ n, with the coefficient field, exact degree, support size and proper-power condition fixed by the count.",
+      "nonvacuity": "The premise holds at n=1 and n=2. For n=2 the source example has T(4,3)=1, which also matches the given expression.",
+      "quantifiers": "The statement quantifies over every integer n≥1. This is exactly ∀ n : ℕ with antecedent 1 ≤ n.",
+      "scope_and_credit": "The third conjecture is credited to Peter Kagey’s OEIS entry. The later complete formal proof is credited to TrureTuring at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5618c4b57b3df8c852fdb7c6cbe16a66f23ebd883ee9f26d2066e7a0fb04ee46",
+  "repository": "lean4human/L4H-20261210-104906-2ED7-KageyA350532TrinomialPerfectPowers",
+  "reviewer_operation": "site-review-1qsLqIHkSXa-QaugrML5Ay-9HqITQRgzZoy4m1e9-b8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete third COMMENTS conjecture consists of one universal equality for n at least one. Its sole referenced count is defined in NAME, including the admissible column range, exact degree and support, the coefficient field and a proper-power witness. This audit accounts for each feature and compares distinctness with the EXAMPLE. The first and second conjectures are separately scoped, and the row-sum comment gives a cross-reference.",
+  "source_digest": "2b0429e81c032826b2734098c5ddfbf4f64aaf8d27229c6715dd603c762ba75a",
+  "target_id": "proposition"
+}

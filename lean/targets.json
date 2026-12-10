@@ -24,6 +24,30 @@
           "value": "这个公式把次数为 $2n$ 的完全幂三项式的个数，与从 $\\mathbb{F}_2$ 上次数为 $n$ 的多项式的首项指数以下选取两个指数的方法数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1, column 3 lies at the upper edge of the degree-two row and the recorded count and formula are zero. The source starts the assertion at n=1.",
+        "correspondence": {
+          "conclusion": "The target states the universal equality T(2*n,3) = (n^2−n)/2. Its numerator is nonnegative and even on the specified range, so the natural operations agree with the source.",
+          "correspondence": "The exact README excerpts and Target.lean fragments account for the field, index bounds, degree, support, proper powers, distinctness and universal equality.",
+          "definitions": "The count covers nonzero polynomials over ZMod 2 of the given exact degree and support size. Each has some polynomial base and natural exponent strictly above one.",
+          "hypotheses": "The equality ranges over natural n with 1 ≤ n. The count specializes to degree 2*n and column 3, which is always within the NAME’s column range.",
+          "reviewer": "site-review-1qsLqIHkSXa-QaugrML5Ay-9HqITQRgzZoy4m1e9-b8",
+          "scope": "The target is Kagey’s third OEIS conjecture. The full-support Mersenne-prime conjecture and the even-degree binomial conjecture are separate assertions in the same entry.",
+          "source_statement": "OEIS A350532 COMMENTS, third conjecture at archived HTML line 208, gives T(2*n,3) = (n^2 - n)/2 for all n ≥ 1. NAME at line 131 defines T."
+        },
+        "dependencies": "The statement depends on Mathlib polynomial, support, ZMod and cardinality definitions. The fixed upstream result uses its companion count, whose body agrees with the frozen count.",
+        "domains": "The source integer index ranges specialize to natural n ≥ 1, degree 2*n and count column 3. Polynomial bases and counted polynomials both lie over the two-element field.",
+        "evidence": {
+          "audit_sha256": "14e73d243a3bfe0f2eb9c19600b73a688c32ccc225451bf6bf2036fe84d26140",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5618c4b57b3df8c852fdb7c6cbe16a66f23ebd883ee9f26d2066e7a0fb04ee46"
+        },
+        "nonvacuity": "Both n=1 and n=2 meet the premise. Finite exact-degree binary coefficient choices ensure an ordinary finite count, including the nonempty trinomial example in degree 4.",
+        "preparer": "site-publication-da058c749ee9d01eba99ff793419cb5f0a09f3b5",
+        "reviewer": "site-review-1qsLqIHkSXa-QaugrML5Ay-9HqITQRgzZoy4m1e9-b8",
+        "source_sha256": "2b0429e81c032826b2734098c5ddfbf4f64aaf8d27229c6715dd603c762ba75a",
+        "target_digest": "ae8f0a8c3608673fb0d90905cbc851dded32a992c49248e2b84361d68e3c0967"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "da058c749ee9d01eba99ff793419cb5f0a09f3b5",
         "sha256": "2b0429e81c032826b2734098c5ddfbf4f64aaf8d27229c6715dd603c762ba75a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae8f0a8c3608673fb0d90905cbc851dded32a992c49248e2b84361d68e3c0967"
     }
   }
